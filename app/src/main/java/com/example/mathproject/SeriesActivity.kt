@@ -26,7 +26,8 @@ class SeriesActivity : AppCompatActivity() {
 
     // Lista de números que queremos mostrar
     private val numbers = listOf("6°", "7°", "8°", "9°")
-    private var currentSelectedValue = "6°" // Valor inicial que você quer focar (MUDADO)
+
+    private var currentSelectedValue = "7°" // Valor inicial que você quer focar (MUDADO)
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -51,17 +52,18 @@ class SeriesActivity : AppCompatActivity() {
         // Encontrar a posição inicial (do número 6)
         val initialPosition = numbers.indexOf(currentSelectedValue)
         if (initialPosition != -1) {
-            // Rolar para a posição inicial
-            // Damos um post para garantir que o layout esteja pronto
-
+            // 2. Dê um 'post' para garantir que o layout do RecyclerView esteja pronto
             recyclerView.post {
-                // --- LÓGICA SIMPLIFICADA ---
-                // Apenas pule para a posição. Não precisa de cálculos complexos.
+                // 3. Use scrollToPosition para pular para a posição correta SEM animação.
+                // Isso é instantâneo e mais confiável para a configuração inicial.
                 layoutManager.scrollToPosition(initialPosition)
 
-                // E então atualize a view imediatamente.
-                // Como isso está dentro do 'post', o layout já estará pronto.
-                updateCarouselView()
+                // 4. Dê um NOVO 'post'. Isso enfileira a atualização visual para acontecer
+                // logo DEPOIS que a rolagem for processada, garantindo que o SnapHelper
+                // encontre a view correta (a do 7° ano).
+                recyclerView.post {
+                    updateCarouselView()
+                }
             }
         }
 
@@ -76,14 +78,6 @@ class SeriesActivity : AppCompatActivity() {
             }
         })
 
-        // Atualizar a view inicial após o layout
-        // ESTE BLOCO ESTAVA CAUSANDO O BUG (RACE CONDITION)
-        /*
-        recyclerView.post {
-            updateCarouselView()
-        }
-        */
-
         // Ação do botão Confirmar
         confirmButton.setOnClickListener {
             Log.d("SeriesActivity", "Série selecionada: $currentSelectedValue")
@@ -97,7 +91,8 @@ class SeriesActivity : AppCompatActivity() {
 
         // Ação do botão Voltar
         backButton.setOnClickListener {
-            finish() // Fecha a activity atual
+            val content = Intent(this, MainActivity::class.java)
+            startActivity(content)
         }
     }
 
@@ -119,7 +114,7 @@ class SeriesActivity : AppCompatActivity() {
                 // Item Central (Selecionado)
                 textView.setTextColor(ContextCompat.getColor(this, android.R.color.white))
                 // Aumenta o tamanho (usei 1.5x, ajuste como preferir)
-                child.animate().scaleX(1.5f).scaleY(1.5f).setDuration(200).start()
+                child.animate().scaleX(2f).scaleY(2f).setDuration(200).start()
             } else {
                 // Itens Laterais (Não selecionados)
                 textView.setTextColor(ContextCompat.getColor(this, android.R.color.darker_gray))

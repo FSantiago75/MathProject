@@ -4,6 +4,8 @@
     <string name="ga_txtSelect">Série: </string>
     <string name="ga_btnConfirmar">Confirmar</string>
     <string name="nr_teste">teste</string>
+    <string name="ga_btnContinuar">Continuar</string>
+
 
 
 </resources>
