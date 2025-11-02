@@ -12,11 +12,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MathProject">
         <activity
-            android:name=".SeriesActivity"
+            android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
@@ -24,6 +23,10 @@
         <activity android:name=".DifficultyActivity" />
         <activity android:name=".QuizActivity" />
         <activity android:name=".ScoreActivity" />
+        <activity
+            android:name=".SeriesActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

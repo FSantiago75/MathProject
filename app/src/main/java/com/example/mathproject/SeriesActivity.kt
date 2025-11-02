@@ -97,7 +97,8 @@ class SeriesActivity : AppCompatActivity() {
 
         // Ação do botão Voltar
         backButton.setOnClickListener {
-            finish() // Fecha a activity atual
+            val content = Intent(this, MainActivity::class.java)
+            startActivity(content)
         }
     }
 
