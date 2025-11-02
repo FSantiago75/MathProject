@@ -30,7 +30,7 @@
         android:layout_height="500dp"
         android:clipToPadding="false"
         android:orientation="horizontal"
-        android:paddingHorizontal="160dp"
+        android:paddingHorizontal="100dp"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintBottom_toTopOf="@+id/ga_btnConfirm"
         app:layout_constraintEnd_toEndOf="parent"
