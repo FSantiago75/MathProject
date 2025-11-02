@@ -23,8 +23,10 @@
         app:iconPadding="0dp"
         app:iconSize="38dp"
         app:iconTint="@color/black"
+        app:layout_constraintBottom_toTopOf="@+id/textViewQuestionNumber"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.24" />
 
     <TextView
         android:id="@+id/textViewQuestionNumber"
