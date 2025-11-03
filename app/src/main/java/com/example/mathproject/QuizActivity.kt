@@ -14,6 +14,7 @@ import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import android.content.res.ColorStateList
+import androidx.activity.enableEdgeToEdge
 import org.json.JSONObject
 
 import java.io.IOException
@@ -36,6 +37,7 @@ class QuizActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_quiz)
 
         val timerProgressView = findViewById<View>(R.id.timerProgress)

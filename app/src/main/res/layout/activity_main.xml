@@ -12,27 +12,28 @@
         android:id="@+id/ga_logo"
         android:layout_width="120dp"
         android:layout_height="120dp"
-        android:layout_marginTop="108dp"
+        android:layout_marginTop="300dp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@mipmap/math_app_round" />
+        app:srcCompat="@mipmap/math_app" />
 
     <TextView
         android:id="@+id/ga_txtLogo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:gravity="center"
         android:fontFamily="@font/itim"
+        android:gravity="center"
         android:text="@string/app_name"
         android:textColor="@color/white"
         android:textSize="40dp"
         app:layout_constraintBottom_toTopOf="@+id/ga_btnContinue"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/ga_logo"
-        app:layout_constraintVertical_bias="0.094" />
+        app:layout_constraintVertical_bias="0.054" />
 
     <Button
         android:id="@+id/ga_btnContinue"

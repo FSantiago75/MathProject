@@ -1,5 +1,6 @@
 package com.example.mathproject
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.widget.TextView
@@ -22,6 +23,18 @@ class ScoreActivity : AppCompatActivity() {
 
         val logPontuacao = pontuacao ?: "00"
         val logTempo = tempo ?: "00:00"
+
+        val btnBack = findViewById<TextView>(R.id.btnLeft)
+        btnBack.setOnClickListener {
+            finishAffinity()
+        }
+
+        val btnRedo = findViewById<TextView>(R.id.btnRedo)
+        btnRedo.setOnClickListener {
+            val intent = Intent(this, SeriesActivity::class.java)
+            startActivity(intent)
+        }
+
 
         Log.d("tag", "Pontuacao:" + pontuacao+ "tempo" + logTempo)
 
